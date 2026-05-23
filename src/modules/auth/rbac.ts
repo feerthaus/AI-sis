@@ -4,6 +4,7 @@ export const rolePermissions: RolePermissionMap = {
   super_admin: [
     "schools.manage",
     "users.invite",
+    "users.manage",
     "students.read",
     "students.write",
     "guardians.link",
@@ -18,6 +19,7 @@ export const rolePermissions: RolePermissionMap = {
   ],
   school_admin: [
     "users.invite",
+    "users.manage",
     "students.read",
     "students.write",
     "guardians.link",
@@ -40,7 +42,7 @@ export const rolePermissions: RolePermissionMap = {
     "ai.insights.read",
     "notifications.read",
   ],
-  guardian: [
+  parent: [
     "students.read",
     "attendance.read",
     "academics.read",

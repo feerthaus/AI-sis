@@ -2,7 +2,7 @@ export const userRoles = [
   "super_admin",
   "school_admin",
   "teacher",
-  "guardian",
+  "parent",
   "student",
 ] as const;
 
@@ -11,6 +11,7 @@ export type UserRole = (typeof userRoles)[number];
 export const permissions = [
   "schools.manage",
   "users.invite",
+  "users.manage",
   "students.read",
   "students.write",
   "guardians.link",

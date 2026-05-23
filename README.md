@@ -114,12 +114,12 @@ Development:
 - `src/lib/supabase/client.ts` creates browser Supabase clients for client components.
 - `src/lib/supabase/server.ts` creates server Supabase clients with cookie support.
 - `src/lib/supabase/middleware.ts` refreshes JWT sessions and redirects protected routes.
-- `src/services/auth/session.ts` centralizes current user and profile lookup.
+- `src/services/auth/session.ts` centralizes current user, profile, and tenant context lookup.
 - `src/modules/auth/rbac.ts` maps roles to permissions.
 - `src/modules/auth/routes.ts` defines public and protected route boundaries.
+- `src/modules/auth/tenant.ts` provides tenant isolation helpers for server code.
 
-The database model is designed around `school_id` tenant scoping so future Supabase Row Level Security policies
-can isolate each school's data.
+The database model is designed around `school_id` tenant scoping and the Supabase migration includes Row Level Security policies to isolate each school's data.
 
 ## Mobile navigation structure
 
@@ -165,6 +165,19 @@ Typed contracts are prepared for the core tables:
 - reward_points
 - notifications
 
-The current TypeScript `Database` type includes the first rows needed for auth, profiles, student summaries,
-guardian links, and AI insights. It should be replaced or expanded with generated Supabase types once the
-database schema is created.
+The current TypeScript `Database` type mirrors the core Supabase migration for schools, roles, users, students, guardians, student_guardians, and AI insight placeholders. Replace or verify it with generated Supabase types once the hosted database is available.
+
+## Supabase schema and seed data
+
+Core migration and local seed examples are included in:
+
+```txt
+supabase/
+  migrations/
+    20260523060800_core_auth_schema.sql
+  seed.sql
+```
+
+The migration creates UUID primary keys, timestamp triggers, soft-delete columns, foreign keys, performance indexes, Auth profile-sync triggers, RBAC/RLS helper functions, and RLS policies for tenant isolation.
+
+Additional architecture notes are in `docs/architecture/supabase-auth-schema.md`.
